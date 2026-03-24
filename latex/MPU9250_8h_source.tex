@@ -1,0 +1,264 @@
+\doxysection{MPU9250.\+h}
+\hypertarget{MPU9250_8h_source}{}\label{MPU9250_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ Note:\ The\ MPU9250\ is\ an\ I2C\ sensor\ and\ uses\ the\ Arduino\ Wire\ library.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ Because\ the\ sensor\ is\ not\ 5V\ tolerant,\ we\ are\ using\ a\ 3.3\ V\ 8\ MHz\ Pro\ Mini\ or}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ a\ 3.3\ V\ Teensy\ 3.1.\ We\ have\ disabled\ the\ internal\ pull-\/ups\ used\ by\ the\ Wire}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ library\ in\ the\ Wire.h/twi.c\ utility\ file.\ We\ are\ also\ using\ the\ 400\ kHz\ fast}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ I2C\ mode\ by\ setting\ the\ TWI\_FREQ\ \ to\ 400000L\ /twi.h\ utility\ file.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ \_MPU9250\_H\_}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ \_MPU9250\_H\_}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <SPI.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <Wire.h>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ See\ also\ MPU-\/9250\ Register\ Map\ and\ Descriptions,\ Revision\ 4.0,}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ RM-\/MPU-\/9250A-\/00,\ Rev.\ 1.4,\ 9/9/2013\ for\ registers\ not\ listed\ in\ above}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ document;\ the\ MPU9250\ and\ MPU9150\ are\ virtually\ identical\ but\ the\ latter\ has}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ a\ different\ register\ map}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//Magnetometer\ Registers}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ AK8963\_ADDRESS\ \ \ 0x0C}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ WHO\_AM\_I\_AK8963\ \ 0x00\ }\textcolor{comment}{//\ should\ return\ 0x48}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ INFO\ \ \ \ \ \ \ \ \ \ \ \ \ 0x01}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ AK8963\_ST1\ \ \ \ \ \ \ 0x02\ \ }\textcolor{comment}{//\ data\ ready\ status\ bit\ 0}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ AK8963\_XOUT\_L\ \ \ \ 0x03\ \ }\textcolor{comment}{//\ data}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ AK8963\_XOUT\_H\ \ \ \ 0x04}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ AK8963\_YOUT\_L\ \ \ \ 0x05}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ AK8963\_YOUT\_H\ \ \ \ 0x06}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ AK8963\_ZOUT\_L\ \ \ \ 0x07}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ AK8963\_ZOUT\_H\ \ \ \ 0x08}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ AK8963\_ST2\ \ \ \ \ \ \ 0x09\ \ }\textcolor{comment}{//\ Data\ overflow\ bit\ 3\ and\ data\ read\ error\ status\ bit\ 2}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ AK8963\_CNTL\ \ \ \ \ \ 0x0A\ \ }\textcolor{comment}{//\ Power\ down\ (0000),\ single-\/measurement\ (0001),\ self-\/test\ (1000)\ and\ Fuse\ ROM\ (1111)\ modes\ on\ bits\ 3:0}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ AK8963\_ASTC\ \ \ \ \ \ 0x0C\ \ }\textcolor{comment}{//\ Self\ test\ control}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ AK8963\_I2CDIS\ \ \ \ 0x0F\ \ }\textcolor{comment}{//\ I2C\ disable}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ AK8963\_ASAX\ \ \ \ \ \ 0x10\ \ }\textcolor{comment}{//\ Fuse\ ROM\ x-\/axis\ sensitivity\ adjustment\ value}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ AK8963\_ASAY\ \ \ \ \ \ 0x11\ \ }\textcolor{comment}{//\ Fuse\ ROM\ y-\/axis\ sensitivity\ adjustment\ value}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ AK8963\_ASAZ\ \ \ \ \ \ 0x12\ \ }\textcolor{comment}{//\ Fuse\ ROM\ z-\/axis\ sensitivity\ adjustment\ value}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ SELF\_TEST\_X\_GYRO\ 0x00}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ SELF\_TEST\_Y\_GYRO\ 0x01}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ SELF\_TEST\_Z\_GYRO\ 0x02}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{comment}{/*\#define\ X\_FINE\_GAIN\ \ \ \ \ \ 0x03\ //\ [7:0]\ fine\ gain}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\#define\ Y\_FINE\_GAIN\ \ \ \ \ \ 0x04}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\#define\ Z\_FINE\_GAIN\ \ \ \ \ \ 0x05}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\#define\ XA\_OFFSET\_H\ \ \ \ \ \ 0x06\ //\ User-\/defined\ trim\ values\ for\ accelerometer}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\#define\ XA\_OFFSET\_L\_TC\ \ \ 0x07}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\#define\ YA\_OFFSET\_H\ \ \ \ \ \ 0x08}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\#define\ YA\_OFFSET\_L\_TC\ \ \ 0x09}}
+\DoxyCodeLine{00049\ \textcolor{comment}{\#define\ ZA\_OFFSET\_H\ \ \ \ \ \ 0x0A}}
+\DoxyCodeLine{00050\ \textcolor{comment}{\#define\ ZA\_OFFSET\_L\_TC\ \ \ 0x0B\ */}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#define\ SELF\_TEST\_X\_ACCEL\ 0x0D}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ SELF\_TEST\_Y\_ACCEL\ 0x0E}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ SELF\_TEST\_Z\_ACCEL\ 0x0F}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ SELF\_TEST\_A\ \ \ \ \ \ \ 0x10}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ XG\_OFFSET\_H\ \ \ \ \ \ \ 0x13\ \ }\textcolor{comment}{//\ User-\/defined\ trim\ values\ for\ gyroscope}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ XG\_OFFSET\_L\ \ \ \ \ \ \ 0x14}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ YG\_OFFSET\_H\ \ \ \ \ \ \ 0x15}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ YG\_OFFSET\_L\ \ \ \ \ \ \ 0x16}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ ZG\_OFFSET\_H\ \ \ \ \ \ \ 0x17}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ ZG\_OFFSET\_L\ \ \ \ \ \ \ 0x18}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ SMPLRT\_DIV\ \ \ \ \ \ \ \ 0x19}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ CONFIG\ \ \ \ \ \ \ \ \ \ \ \ 0x1A}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ GYRO\_CONFIG\ \ \ \ \ \ \ 0x1B}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ ACCEL\_CONFIG\ \ \ \ \ \ 0x1C}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ ACCEL\_CONFIG2\ \ \ \ \ 0x1D}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ LP\_ACCEL\_ODR\ \ \ \ \ \ 0x1E}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ WOM\_THR\ \ \ \ \ \ \ \ \ \ \ 0x1F}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{comment}{//\ Duration\ counter\ threshold\ for\ motion\ interrupt\ generation,\ 1\ kHz\ rate,}}
+\DoxyCodeLine{00073\ \textcolor{comment}{//\ LSB\ =\ 1\ ms}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ MOT\_DUR\ \ \ \ \ \ \ \ \ \ \ 0x20}}
+\DoxyCodeLine{00075\ \textcolor{comment}{//\ Zero-\/motion\ detection\ threshold\ bits\ [7:0]}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ ZMOT\_THR\ \ \ \ \ \ \ \ \ \ 0x21}}
+\DoxyCodeLine{00077\ \textcolor{comment}{//\ Duration\ counter\ threshold\ for\ zero\ motion\ interrupt\ generation,\ 16\ Hz\ rate,}}
+\DoxyCodeLine{00078\ \textcolor{comment}{//\ LSB\ =\ 64\ ms}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#define\ ZRMOT\_DUR\ \ \ \ \ \ \ \ \ 0x22}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ FIFO\_EN\ \ \ \ \ \ \ \ \ \ \ \ 0x23}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ I2C\_MST\_CTRL\ \ \ \ \ \ \ 0x24}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ I2C\_SLV0\_ADDR\ \ \ \ \ \ 0x25}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ I2C\_SLV0\_REG\ \ \ \ \ \ \ 0x26}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#define\ I2C\_SLV0\_CTRL\ \ \ \ \ \ 0x27}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ I2C\_SLV1\_ADDR\ \ \ \ \ \ 0x28}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ I2C\_SLV1\_REG\ \ \ \ \ \ \ 0x29}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ I2C\_SLV1\_CTRL\ \ \ \ \ \ 0x2A}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#define\ I2C\_SLV2\_ADDR\ \ \ \ \ \ 0x2B}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ I2C\_SLV2\_REG\ \ \ \ \ \ \ 0x2C}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ I2C\_SLV2\_CTRL\ \ \ \ \ \ 0x2D}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ I2C\_SLV3\_ADDR\ \ \ \ \ \ 0x2E}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ I2C\_SLV3\_REG\ \ \ \ \ \ \ 0x2F}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ I2C\_SLV3\_CTRL\ \ \ \ \ \ 0x30}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ I2C\_SLV4\_ADDR\ \ \ \ \ \ 0x31}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ I2C\_SLV4\_REG\ \ \ \ \ \ \ 0x32}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ I2C\_SLV4\_DO\ \ \ \ \ \ \ \ 0x33}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ I2C\_SLV4\_CTRL\ \ \ \ \ \ 0x34}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ I2C\_SLV4\_DI\ \ \ \ \ \ \ \ 0x35}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ I2C\_MST\_STATUS\ \ \ \ \ 0x36}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ INT\_PIN\_CFG\ \ \ \ \ \ \ \ 0x37}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ INT\_ENABLE\ \ \ \ \ \ \ \ \ 0x38}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ DMP\_INT\_STATUS\ \ \ \ \ 0x39\ \ }\textcolor{comment}{//\ Check\ DMP\ interrupt}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ INT\_STATUS\ \ \ \ \ \ \ \ \ 0x3A}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ ACCEL\_XOUT\_H\ \ \ \ \ \ \ 0x3B}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ ACCEL\_XOUT\_L\ \ \ \ \ \ \ 0x3C}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ ACCEL\_YOUT\_H\ \ \ \ \ \ \ 0x3D}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ ACCEL\_YOUT\_L\ \ \ \ \ \ \ 0x3E}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ ACCEL\_ZOUT\_H\ \ \ \ \ \ \ 0x3F}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ ACCEL\_ZOUT\_L\ \ \ \ \ \ \ 0x40}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ TEMP\_OUT\_H\ \ \ \ \ \ \ \ \ 0x41}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ TEMP\_OUT\_L\ \ \ \ \ \ \ \ \ 0x42}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ GYRO\_XOUT\_H\ \ \ \ \ \ \ \ 0x43}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ GYRO\_XOUT\_L\ \ \ \ \ \ \ \ 0x44}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ GYRO\_YOUT\_H\ \ \ \ \ \ \ \ 0x45}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ GYRO\_YOUT\_L\ \ \ \ \ \ \ \ 0x46}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ GYRO\_ZOUT\_H\ \ \ \ \ \ \ \ 0x47}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ GYRO\_ZOUT\_L\ \ \ \ \ \ \ \ 0x48}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_00\ \ \ 0x49}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_01\ \ \ 0x4A}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_02\ \ \ 0x4B}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_03\ \ \ 0x4C}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_04\ \ \ 0x4D}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_05\ \ \ 0x4E}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_06\ \ \ 0x4F}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_07\ \ \ 0x50}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_08\ \ \ 0x51}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_09\ \ \ 0x52}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_10\ \ \ 0x53}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_11\ \ \ 0x54}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_12\ \ \ 0x55}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_13\ \ \ 0x56}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_14\ \ \ 0x57}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_15\ \ \ 0x58}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_16\ \ \ 0x59}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_17\ \ \ 0x5A}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_18\ \ \ 0x5B}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_19\ \ \ 0x5C}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_20\ \ \ 0x5D}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_21\ \ \ 0x5E}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_22\ \ \ 0x5F}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ EXT\_SENS\_DATA\_23\ \ \ 0x60}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ MOT\_DETECT\_STATUS\ \ 0x61}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ I2C\_SLV0\_DO\ \ \ \ \ \ \ \ 0x63}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ I2C\_SLV1\_DO\ \ \ \ \ \ \ \ 0x64}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ I2C\_SLV2\_DO\ \ \ \ \ \ \ \ 0x65}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ I2C\_SLV3\_DO\ \ \ \ \ \ \ \ 0x66}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#define\ I2C\_MST\_DELAY\_CTRL\ 0x67}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ SIGNAL\_PATH\_RESET\ \ 0x68}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ MOT\_DETECT\_CTRL\ \ \ \ 0x69}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ USER\_CTRL\ \ \ \ \ \ \ \ \ \ 0x6A\ \ }\textcolor{comment}{//\ Bit\ 7\ enable\ DMP,\ bit\ 3\ reset\ DMP}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#define\ PWR\_MGMT\_1\ \ \ \ \ \ \ \ \ 0x6B\ }\textcolor{comment}{//\ Device\ defaults\ to\ the\ SLEEP\ mode}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ PWR\_MGMT\_2\ \ \ \ \ \ \ \ \ 0x6C}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#define\ DMP\_BANK\ \ \ \ \ \ \ \ \ \ \ 0x6D\ \ }\textcolor{comment}{//\ Activates\ a\ specific\ bank\ in\ the\ DMP}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ DMP\_RW\_PNT\ \ \ \ \ \ \ \ \ 0x6E\ \ }\textcolor{comment}{//\ Set\ read/write\ pointer\ to\ a\ specific\ start\ address\ in\ specified\ DMP\ bank}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ DMP\_REG\ \ \ \ \ \ \ \ \ \ \ \ 0x6F\ \ }\textcolor{comment}{//\ Register\ in\ DMP\ from\ which\ to\ read\ or\ to\ which\ to\ write}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ DMP\_REG\_1\ \ \ \ \ \ \ \ \ \ 0x70}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ DMP\_REG\_2\ \ \ \ \ \ \ \ \ \ 0x71}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ FIFO\_COUNTH\ \ \ \ \ \ \ \ 0x72}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ FIFO\_COUNTL\ \ \ \ \ \ \ \ 0x73}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#define\ FIFO\_R\_W\ \ \ \ \ \ \ \ \ \ \ 0x74}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ WHO\_AM\_I\_MPU9250\ \ \ 0x75\ }\textcolor{comment}{//\ Should\ return\ 0x71}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ XA\_OFFSET\_H\ \ \ \ \ \ \ \ 0x77}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#define\ XA\_OFFSET\_L\ \ \ \ \ \ \ \ 0x78}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ YA\_OFFSET\_H\ \ \ \ \ \ \ \ 0x7A}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#define\ YA\_OFFSET\_L\ \ \ \ \ \ \ \ 0x7B}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#define\ ZA\_OFFSET\_H\ \ \ \ \ \ \ \ 0x7D}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#define\ ZA\_OFFSET\_L\ \ \ \ \ \ \ \ 0x7E}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \textcolor{comment}{//\ eggfly\ added}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ PWR1\_SLEEP\_BIT\ \ \ \ \ 6}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \textcolor{comment}{//\ Using\ the\ MPU-\/9250\ breakout\ board,\ ADO\ is\ set\ to\ 0}}
+\DoxyCodeLine{00174\ \textcolor{comment}{//\ Seven-\/bit\ device\ address\ is\ 110100\ for\ ADO\ =\ 0\ and\ 110101\ for\ ADO\ =\ 1}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ ADO\ 1}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#if\ ADO}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ MPU9250\_ADDRESS\ 0x69\ \ }\textcolor{comment}{//\ Device\ address\ when\ ADO\ =\ 1}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ MPU9250\_ADDRESS\ 0x68\ \ }\textcolor{comment}{//\ Device\ address\ when\ ADO\ =\ 0}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ AK8963\_ADDRESS\ \ 0x0C\ \ \ }\textcolor{comment}{//\ Address\ of\ magnetometer}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ AD0}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMPU9250}{MPU9250}}}
+\DoxyCodeLine{00184\ \{}
+\DoxyCodeLine{00185\ \ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{comment}{//\ Set\ initial\ input\ parameters}}
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{keyword}{enum}\ Ascale\ \{}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ AFS\_2G\ =\ 0,}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ AFS\_4G,}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ AFS\_8G,}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ AFS\_16G}
+\DoxyCodeLine{00192\ \ \ \ \ \};}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keyword}{enum}\ Gscale\ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ GFS\_250DPS\ =\ 0,}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ GFS\_500DPS,}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ GFS\_1000DPS,}
+\DoxyCodeLine{00198\ \ \ \ \ \ \ GFS\_2000DPS}
+\DoxyCodeLine{00199\ \ \ \ \ \};}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keyword}{enum}\ Mscale\ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ MFS\_14BITS\ =\ 0,\ \textcolor{comment}{//\ 0.6\ mG\ per\ LSB}}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ MFS\_16BITS\ \ \ \ \ \ \textcolor{comment}{//\ 0.15\ mG\ per\ LSB}}
+\DoxyCodeLine{00204\ \ \ \ \ \};}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{comment}{//\ Specify\ sensor\ full\ scale}}
+\DoxyCodeLine{00207\ \ \ \ \ uint8\_t\ Gscale\ =\ GFS\_250DPS;}
+\DoxyCodeLine{00208\ \ \ \ \ uint8\_t\ Ascale\ =\ AFS\_2G;}
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{comment}{//\ Choose\ either\ 14-\/bit\ or\ 16-\/bit\ magnetometer\ resolution}}
+\DoxyCodeLine{00210\ \ \ \ \ uint8\_t\ Mscale\ =\ MFS\_16BITS;}
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{comment}{//\ 2\ for\ 8\ Hz,\ 6\ for\ 100\ Hz\ continuous\ magnetometer\ data\ read}}
+\DoxyCodeLine{00212\ \ \ \ \ uint8\_t\ Mmode\ =\ 0x02;}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordtype}{float}\ pitch,\ yaw,\ roll;}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordtype}{float}\ temperature;\ \ \ \textcolor{comment}{//\ Stores\ the\ real\ internal\ chip\ temperature\ in\ Celsius}}
+\DoxyCodeLine{00217\ \ \ \ \ int16\_t\ tempCount;\ \ \ \textcolor{comment}{//\ Temperature\ raw\ count\ output}}
+\DoxyCodeLine{00218\ \ \ \ \ uint32\_t\ delt\_t\ =\ 0;\ \textcolor{comment}{//\ Used\ to\ control\ display\ output\ rate}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00220\ \ \ \ \ uint32\_t\ count\ =\ 0,\ sumCount\ =\ 0;\ \textcolor{comment}{//\ used\ to\ control\ display\ output\ rate}}
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keywordtype}{float}\ deltat\ =\ 0.0f,\ sum\ =\ 0.0f;\ \ \textcolor{comment}{//\ integration\ interval\ for\ both\ filter\ schemes}}
+\DoxyCodeLine{00222\ \ \ \ \ uint32\_t\ lastUpdate\ =\ 0,\ firstUpdate\ =\ 0;\ \textcolor{comment}{//\ used\ to\ calculate\ integration\ interval}}
+\DoxyCodeLine{00223\ \ \ \ \ uint32\_t\ Now\ =\ 0;\ \ \ \ \ \ \ \ \textcolor{comment}{//\ used\ to\ calculate\ integration\ interval}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \ \ int16\_t\ gyroCount[3];\ \ \ \textcolor{comment}{//\ Stores\ the\ 16-\/bit\ signed\ gyro\ sensor\ output}}
+\DoxyCodeLine{00226\ \ \ \ \ int16\_t\ magCount[3];\ \ \ \ \textcolor{comment}{//\ Stores\ the\ 16-\/bit\ signed\ magnetometer\ sensor\ output}}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{comment}{//\ Scale\ resolutions\ per\ LSB\ for\ the\ sensors}}
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keywordtype}{float}\ aRes,\ gRes,\ mRes;}
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{comment}{//\ Variables\ to\ hold\ latest\ sensor\ data\ values}}
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{float}\ ax,\ ay,\ az,\ gx,\ gy,\ gz,\ mx,\ my,\ mz;}
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{comment}{//\ Factory\ mag\ calibration\ and\ mag\ bias}}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keywordtype}{float}\ magCalibration[3]\ =\ \{0,\ 0,\ 0\},\ magbias[3]\ =\ \{0,\ 0,\ 0\};}
+\DoxyCodeLine{00233\ \ \ \ \ \textcolor{comment}{//\ Bias\ corrections\ for\ gyro\ and\ accelerometer}}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keywordtype}{float}\ gyroBias[3]\ =\ \{0,\ 0,\ 0\},\ accelBias[3]\ =\ \{0,\ 0,\ 0\};}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{float}\ SelfTest[6];}
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{comment}{//\ Stores\ the\ 16-\/bit\ signed\ accelerometer\ sensor\ output}}
+\DoxyCodeLine{00237\ \ \ \ \ int16\_t\ accelCount[3];}
+\DoxyCodeLine{00238\ \ \ \ \ }
+\DoxyCodeLine{00239\ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordtype}{void}\ getMres();}
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keywordtype}{void}\ getGres();}
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{keywordtype}{void}\ getAres();}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{void}\ readAccelData(int16\_t\ *);}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordtype}{void}\ readGyroData(int16\_t\ *);}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordtype}{void}\ readMagData(int16\_t\ *);}
+\DoxyCodeLine{00246\ \ \ \ \ int16\_t\ readTempData();}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{keywordtype}{void}\ updateTime();}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordtype}{void}\ initAK8963(\textcolor{keywordtype}{float}\ *);}
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordtype}{void}\ initMPU9250();}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keywordtype}{void}\ calibrateMPU9250(\textcolor{keywordtype}{float}\ *\ gyroBias,\ \textcolor{keywordtype}{float}\ *\ accelBias);}
+\DoxyCodeLine{00251\ \ \ \ \ \textcolor{keywordtype}{void}\ MPU9250SelfTest(\textcolor{keywordtype}{float}\ *\ destination);}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordtype}{void}\ writeByte(uint8\_t,\ uint8\_t,\ uint8\_t);}
+\DoxyCodeLine{00253\ \ \ \ \ uint8\_t\ readByte(uint8\_t,\ uint8\_t);}
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{keywordtype}{void}\ readBytes(uint8\_t,\ uint8\_t,\ uint8\_t,\ uint8\_t\ *);}
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keywordtype}{void}\ setSleepEnabled(\textcolor{keywordtype}{bool}\ enabled);\ \textcolor{comment}{//\ eggfly\ added}}
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{keywordtype}{void}\ writeBit(uint8\_t\ devAddr,\ uint8\_t\ regAddr,\ uint8\_t\ bitNum,\ uint8\_t\ data);\ \textcolor{comment}{//\ eggfly\ added}}
+\DoxyCodeLine{00257\ \};\ \ \textcolor{comment}{//\ class\ MPU9250}}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_MPU9250\_H\_}}
+
+\end{DoxyCode}

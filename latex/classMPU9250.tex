@@ -1,0 +1,201 @@
+\doxysection{MPU9250 Class Reference}
+\hypertarget{classMPU9250}{}\label{classMPU9250}\index{MPU9250@{MPU9250}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classMPU9250_ab6b113da9b2fb006eb44dc8078e699c5}\label{classMPU9250_ab6b113da9b2fb006eb44dc8078e699c5} 
+void {\bfseries get\+Mres} ()
+\item 
+\Hypertarget{classMPU9250_afd804ec9bd68961fc0084af461104304}\label{classMPU9250_afd804ec9bd68961fc0084af461104304} 
+void {\bfseries get\+Gres} ()
+\item 
+\Hypertarget{classMPU9250_a1c7dba3645913bf97f8b47d2bd4af2b0}\label{classMPU9250_a1c7dba3645913bf97f8b47d2bd4af2b0} 
+void {\bfseries get\+Ares} ()
+\item 
+\Hypertarget{classMPU9250_a9ad1847d56ff8d3660a9eb6fee3a9d9b}\label{classMPU9250_a9ad1847d56ff8d3660a9eb6fee3a9d9b} 
+void {\bfseries read\+Accel\+Data} (int16\+\_\+t \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{classMPU9250_a7f0f6be23ed65146391cf91e4739ccc0}\label{classMPU9250_a7f0f6be23ed65146391cf91e4739ccc0} 
+void {\bfseries read\+Gyro\+Data} (int16\+\_\+t \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{classMPU9250_a5d3589bd83a003da56546474dd9ca519}\label{classMPU9250_a5d3589bd83a003da56546474dd9ca519} 
+void {\bfseries read\+Mag\+Data} (int16\+\_\+t \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{classMPU9250_a3ab318a519e0f85a38d0e40d4bedc89f}\label{classMPU9250_a3ab318a519e0f85a38d0e40d4bedc89f} 
+int16\+\_\+t {\bfseries read\+Temp\+Data} ()
+\item 
+\Hypertarget{classMPU9250_a39e17cffe3de219d3f991b6476833e40}\label{classMPU9250_a39e17cffe3de219d3f991b6476833e40} 
+void {\bfseries update\+Time} ()
+\item 
+\Hypertarget{classMPU9250_aab7b6d912fdc88c4fedfad90abe2aeab}\label{classMPU9250_aab7b6d912fdc88c4fedfad90abe2aeab} 
+void {\bfseries init\+AK8963} (float \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{classMPU9250_a03803202142ac461867daa9dd06fdd80}\label{classMPU9250_a03803202142ac461867daa9dd06fdd80} 
+void {\bfseries init\+MPU9250} ()
+\item 
+\Hypertarget{classMPU9250_aeac1ae4402a4eb9a74bea5ad8af929c1}\label{classMPU9250_aeac1ae4402a4eb9a74bea5ad8af929c1} 
+void {\bfseries calibrate\+MPU9250} (float \texorpdfstring{$\ast$}{*}gyro\+Bias, float \texorpdfstring{$\ast$}{*}accel\+Bias)
+\item 
+\Hypertarget{classMPU9250_ad3bbdef687191a70354ee2f900352993}\label{classMPU9250_ad3bbdef687191a70354ee2f900352993} 
+void {\bfseries MPU9250\+Self\+Test} (float \texorpdfstring{$\ast$}{*}destination)
+\item 
+\Hypertarget{classMPU9250_acda1faee433d73e3a5edee132f3b1a1a}\label{classMPU9250_acda1faee433d73e3a5edee132f3b1a1a} 
+void {\bfseries write\+Byte} (uint8\+\_\+t, uint8\+\_\+t, uint8\+\_\+t)
+\item 
+\Hypertarget{classMPU9250_a846032e6a6d737f4ff62065ca0e1568f}\label{classMPU9250_a846032e6a6d737f4ff62065ca0e1568f} 
+uint8\+\_\+t {\bfseries read\+Byte} (uint8\+\_\+t, uint8\+\_\+t)
+\item 
+\Hypertarget{classMPU9250_afb725121c98e57c700b1059731659cff}\label{classMPU9250_afb725121c98e57c700b1059731659cff} 
+void {\bfseries read\+Bytes} (uint8\+\_\+t, uint8\+\_\+t, uint8\+\_\+t, uint8\+\_\+t \texorpdfstring{$\ast$}{*})
+\item 
+\Hypertarget{classMPU9250_a5c262452ba94c46748aae020462ec833}\label{classMPU9250_a5c262452ba94c46748aae020462ec833} 
+void {\bfseries set\+Sleep\+Enabled} (bool enabled)
+\item 
+\Hypertarget{classMPU9250_aa266f2df61bcc88efbcf0d8a4346240f}\label{classMPU9250_aa266f2df61bcc88efbcf0d8a4346240f} 
+void {\bfseries write\+Bit} (uint8\+\_\+t dev\+Addr, uint8\+\_\+t reg\+Addr, uint8\+\_\+t bit\+Num, uint8\+\_\+t data)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classMPU9250_ab3d0117a094b81ac2e07f5c2d68aa5f4}\label{classMPU9250_ab3d0117a094b81ac2e07f5c2d68aa5f4} 
+float {\bfseries pitch}
+\item 
+\Hypertarget{classMPU9250_a0493fbbf09cb14b8695a1eb804136e34}\label{classMPU9250_a0493fbbf09cb14b8695a1eb804136e34} 
+float {\bfseries yaw}
+\item 
+\Hypertarget{classMPU9250_ad394d6659aa446adff547feaa4985f94}\label{classMPU9250_ad394d6659aa446adff547feaa4985f94} 
+float {\bfseries roll}
+\item 
+\Hypertarget{classMPU9250_a2190394242c2b74ff53c20f8180af287}\label{classMPU9250_a2190394242c2b74ff53c20f8180af287} 
+float {\bfseries temperature}
+\item 
+\Hypertarget{classMPU9250_a8fa1b4fa4bc8db4bd162bc4f8ee8f0ea}\label{classMPU9250_a8fa1b4fa4bc8db4bd162bc4f8ee8f0ea} 
+int16\+\_\+t {\bfseries temp\+Count}
+\item 
+\Hypertarget{classMPU9250_a4d6b6338685120de2e21aa30d9d89389}\label{classMPU9250_a4d6b6338685120de2e21aa30d9d89389} 
+uint32\+\_\+t {\bfseries delt\+\_\+t} = 0
+\item 
+\Hypertarget{classMPU9250_a9d231520d019ba7879c60ef7b72707a5}\label{classMPU9250_a9d231520d019ba7879c60ef7b72707a5} 
+uint32\+\_\+t {\bfseries count} = 0
+\item 
+\Hypertarget{classMPU9250_a604d036ab632885152ab770b3c64676a}\label{classMPU9250_a604d036ab632885152ab770b3c64676a} 
+uint32\+\_\+t {\bfseries sum\+Count} = 0
+\item 
+\Hypertarget{classMPU9250_a1e53d31ab289b64a0d6393b17e8b807e}\label{classMPU9250_a1e53d31ab289b64a0d6393b17e8b807e} 
+float {\bfseries deltat} = 0.\+0f
+\item 
+\Hypertarget{classMPU9250_ac40db4e2fb94e9b33ec0b821c0b6ed2d}\label{classMPU9250_ac40db4e2fb94e9b33ec0b821c0b6ed2d} 
+float {\bfseries sum} = 0.\+0f
+\item 
+\Hypertarget{classMPU9250_af60ee039dadb9eb5f4ade404ddfd878b}\label{classMPU9250_af60ee039dadb9eb5f4ade404ddfd878b} 
+uint32\+\_\+t {\bfseries last\+Update} = 0
+\item 
+\Hypertarget{classMPU9250_a4ea2c930abf4529a3888885f9d928cf4}\label{classMPU9250_a4ea2c930abf4529a3888885f9d928cf4} 
+uint32\+\_\+t {\bfseries first\+Update} = 0
+\item 
+\Hypertarget{classMPU9250_a96b7d70d685ed53744c69acc9f7ef1af}\label{classMPU9250_a96b7d70d685ed53744c69acc9f7ef1af} 
+uint32\+\_\+t {\bfseries Now} = 0
+\item 
+\Hypertarget{classMPU9250_a14ab2e2ab741ca245007cb9a134e07f3}\label{classMPU9250_a14ab2e2ab741ca245007cb9a134e07f3} 
+int16\+\_\+t {\bfseries gyro\+Count} \mbox{[}3\mbox{]}
+\item 
+\Hypertarget{classMPU9250_aff92db5334c43a72f5c2f1fc8ee6f596}\label{classMPU9250_aff92db5334c43a72f5c2f1fc8ee6f596} 
+int16\+\_\+t {\bfseries mag\+Count} \mbox{[}3\mbox{]}
+\item 
+\Hypertarget{classMPU9250_afa89af2772cead0f76a4ddd92ec5f6a8}\label{classMPU9250_afa89af2772cead0f76a4ddd92ec5f6a8} 
+float {\bfseries a\+Res}
+\item 
+\Hypertarget{classMPU9250_a2c137b20138d3c80c4828691d5656d92}\label{classMPU9250_a2c137b20138d3c80c4828691d5656d92} 
+float {\bfseries g\+Res}
+\item 
+\Hypertarget{classMPU9250_a173e0594b9d3ecb6ece2b71f9f59fc50}\label{classMPU9250_a173e0594b9d3ecb6ece2b71f9f59fc50} 
+float {\bfseries m\+Res}
+\item 
+\Hypertarget{classMPU9250_aea8a7622821bf8aca55fcef71d91e29f}\label{classMPU9250_aea8a7622821bf8aca55fcef71d91e29f} 
+float {\bfseries ax}
+\item 
+\Hypertarget{classMPU9250_a5129e95dbe12544fa34cc53b5644ff71}\label{classMPU9250_a5129e95dbe12544fa34cc53b5644ff71} 
+float {\bfseries ay}
+\item 
+\Hypertarget{classMPU9250_a8ab7a335476e40a26aba80f867ac7da9}\label{classMPU9250_a8ab7a335476e40a26aba80f867ac7da9} 
+float {\bfseries az}
+\item 
+\Hypertarget{classMPU9250_a59b6d7bd37738bac258da24ad330feef}\label{classMPU9250_a59b6d7bd37738bac258da24ad330feef} 
+float {\bfseries gx}
+\item 
+\Hypertarget{classMPU9250_a126311c382d2667b7bc7cbe1f9b38b51}\label{classMPU9250_a126311c382d2667b7bc7cbe1f9b38b51} 
+float {\bfseries gy}
+\item 
+\Hypertarget{classMPU9250_a756658ca06a3807ef426ab87022a15c9}\label{classMPU9250_a756658ca06a3807ef426ab87022a15c9} 
+float {\bfseries gz}
+\item 
+\Hypertarget{classMPU9250_aa4cc8b2c9417304d1106bdbd988ac607}\label{classMPU9250_aa4cc8b2c9417304d1106bdbd988ac607} 
+float {\bfseries mx}
+\item 
+\Hypertarget{classMPU9250_ad7cf9fe3134d24f46705881b2e002f31}\label{classMPU9250_ad7cf9fe3134d24f46705881b2e002f31} 
+float {\bfseries my}
+\item 
+\Hypertarget{classMPU9250_af11072922aa71ffb125fe3786f848653}\label{classMPU9250_af11072922aa71ffb125fe3786f848653} 
+float {\bfseries mz}
+\item 
+\Hypertarget{classMPU9250_a1076b6b2c90d58ab4a0c2f6cc7110b18}\label{classMPU9250_a1076b6b2c90d58ab4a0c2f6cc7110b18} 
+float {\bfseries mag\+Calibration} \mbox{[}3\mbox{]} = \{0, 0, 0\}
+\item 
+\Hypertarget{classMPU9250_a0e05494e9b3bec043cd890f0bc8917c9}\label{classMPU9250_a0e05494e9b3bec043cd890f0bc8917c9} 
+float {\bfseries magbias} \mbox{[}3\mbox{]} = \{0, 0, 0\}
+\item 
+\Hypertarget{classMPU9250_a4fc2232b3fdbd61bc1024c86842ddf9a}\label{classMPU9250_a4fc2232b3fdbd61bc1024c86842ddf9a} 
+float {\bfseries gyro\+Bias} \mbox{[}3\mbox{]} = \{0, 0, 0\}
+\item 
+\Hypertarget{classMPU9250_a7b0e6389baccd5592c95cae9d24d1317}\label{classMPU9250_a7b0e6389baccd5592c95cae9d24d1317} 
+float {\bfseries accel\+Bias} \mbox{[}3\mbox{]} = \{0, 0, 0\}
+\item 
+\Hypertarget{classMPU9250_ae9bbaec48bb667684b5d383c8a3c7504}\label{classMPU9250_ae9bbaec48bb667684b5d383c8a3c7504} 
+float {\bfseries Self\+Test} \mbox{[}6\mbox{]}
+\item 
+\Hypertarget{classMPU9250_adb56df6ceaf1dc204f97270540ac8b14}\label{classMPU9250_adb56df6ceaf1dc204f97270540ac8b14} 
+int16\+\_\+t {\bfseries accel\+Count} \mbox{[}3\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classMPU9250_aaad7ce09b161856a8e0f46289a1d4541}\label{classMPU9250_aaad7ce09b161856a8e0f46289a1d4541} 
+enum {\bfseries Ascale} \{ {\bfseries AFS\+\_\+2G} = 0
+, {\bfseries AFS\+\_\+4G}
+, {\bfseries AFS\+\_\+8G}
+, {\bfseries AFS\+\_\+16G}
+ \}
+\item 
+\Hypertarget{classMPU9250_ad9b27398aae48c110685cce78352acd7}\label{classMPU9250_ad9b27398aae48c110685cce78352acd7} 
+enum {\bfseries Gscale} \{ {\bfseries GFS\+\_\+250\+DPS} = 0
+, {\bfseries GFS\+\_\+500\+DPS}
+, {\bfseries GFS\+\_\+1000\+DPS}
+, {\bfseries GFS\+\_\+2000\+DPS}
+ \}
+\item 
+\Hypertarget{classMPU9250_aebb5b9eac8f24d656e9dc5fe6bf43bc0}\label{classMPU9250_aebb5b9eac8f24d656e9dc5fe6bf43bc0} 
+enum {\bfseries Mscale} \{ {\bfseries MFS\+\_\+14\+BITS} = 0
+, {\bfseries MFS\+\_\+16\+BITS}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classMPU9250_a4a060e8a9ab44dd99496e6333faa003d}\label{classMPU9250_a4a060e8a9ab44dd99496e6333faa003d} 
+uint8\+\_\+t {\bfseries Gscale} = GFS\+\_\+250\+DPS
+\item 
+\Hypertarget{classMPU9250_acd30d6bcc3d5b12e43b5da17c67ea87d}\label{classMPU9250_acd30d6bcc3d5b12e43b5da17c67ea87d} 
+uint8\+\_\+t {\bfseries Ascale} = AFS\+\_\+2G
+\item 
+\Hypertarget{classMPU9250_ad9a2d2083ebc8e645a7d83b77ae6ac07}\label{classMPU9250_ad9a2d2083ebc8e645a7d83b77ae6ac07} 
+uint8\+\_\+t {\bfseries Mscale} = MFS\+\_\+16\+BITS
+\item 
+\Hypertarget{classMPU9250_a7e36453e794f2b4c13e2ed871ad3139b}\label{classMPU9250_a7e36453e794f2b4c13e2ed871ad3139b} 
+uint8\+\_\+t {\bfseries Mmode} = 0x02
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+MPU9250.\+h\item 
+MPU9250.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,290 @@
+\doxysection{main.\+cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{main.cpp@{main.cpp}}
+
+
+Tremor Monitor Application for T-\/\+Wristband (ESP32)  
+
+
+{\ttfamily \#include $<$pcf8563.\+h$>$}\newline
+{\ttfamily \#include $<$TFT\+\_\+e\+SPI.\+h$>$}\newline
+{\ttfamily \#include $<$SPI.\+h$>$}\newline
+{\ttfamily \#include $<$Wire.\+h$>$}\newline
+{\ttfamily \#include $<$Wi\+Fi.\+h$>$}\newline
+{\ttfamily \#include "{}sensor.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+adc\+\_\+cal.\+h"{}}\newline
+{\ttfamily \#include "{}ttgo.\+h"{}}\newline
+{\ttfamily \#include "{}charge.\+h"{}}\newline
+{\ttfamily \#include $<$Wi\+Fi\+Manager.\+h$>$}\newline
+{\ttfamily \#include "{}Preferences.\+h"{}}\newline
+{\ttfamily \#include "{}arduino\+FFT.\+h"{}}\newline
+{\ttfamily \#include "{}nvs\+\_\+flash.\+h"{}}\newline
+Include dependency graph for main.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_a97e15f0c23d0571401684ac46c54096f}\label{main_8cpp_a97e15f0c23d0571401684ac46c54096f} 
+\#define {\bfseries NO\+\_\+\+LCD}
+\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Pin Definitions}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_a98c70bad34f4aa09c2d2ee6a072fc0d9}\label{main_8cpp_a98c70bad34f4aa09c2d2ee6a072fc0d9} 
+\#define {\bfseries TP\+\_\+\+PIN\+\_\+\+PIN}~33
+\begin{DoxyCompactList}\small\item\em Touch pad / User button pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a2cade698267beb86ccaa38c14d35ab0f}\label{main_8cpp_a2cade698267beb86ccaa38c14d35ab0f} 
+\#define {\bfseries I2\+C\+\_\+\+SDA\+\_\+\+PIN}~21
+\begin{DoxyCompactList}\small\item\em I2C Data pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a0e4e08bab2fb484136d18b067bef372c}\label{main_8cpp_a0e4e08bab2fb484136d18b067bef372c} 
+\#define {\bfseries I2\+C\+\_\+\+SCL\+\_\+\+PIN}~22
+\begin{DoxyCompactList}\small\item\em I2C Clock pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a19341139c6e88659aa56c863e115eaac}\label{main_8cpp_a19341139c6e88659aa56c863e115eaac} 
+\#define {\bfseries IMU\+\_\+\+INT\+\_\+\+PIN}~38
+\begin{DoxyCompactList}\small\item\em \doxylink{classMPU9250}{MPU9250} Interrupt pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_acc78962fad757c8c586fafe758d21ce9}\label{main_8cpp_acc78962fad757c8c586fafe758d21ce9} 
+\#define {\bfseries RTC\+\_\+\+INT\+\_\+\+PIN}~34
+\begin{DoxyCompactList}\small\item\em PCF8563 RTC Interrupt pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_ac80b709a9e17acc806d7fccc91b52c99}\label{main_8cpp_ac80b709a9e17acc806d7fccc91b52c99} 
+\#define {\bfseries BATT\+\_\+\+ADC\+\_\+\+PIN}~35
+\begin{DoxyCompactList}\small\item\em Battery voltage ADC pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a0754d40d300a4098b119f348db5f37c1}\label{main_8cpp_a0754d40d300a4098b119f348db5f37c1} 
+\#define {\bfseries VBUS\+\_\+\+PIN}~36
+\begin{DoxyCompactList}\small\item\em USB VBus detection pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a5afbb8a4e75f95d1d4fa9b1ec51c14c6}\label{main_8cpp_a5afbb8a4e75f95d1d4fa9b1ec51c14c6} 
+\#define {\bfseries TP\+\_\+\+PWR\+\_\+\+PIN}~25
+\begin{DoxyCompactList}\small\item\em Touch pad power enable. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_ab4553be4db9860d940f81d7447173b2f}\label{main_8cpp_ab4553be4db9860d940f81d7447173b2f} 
+\#define {\bfseries LED\+\_\+\+PIN}~4
+\begin{DoxyCompactList}\small\item\em Built-\/in LED pin. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a7d4c35896b4cef11138dc33d6a258811}\label{main_8cpp_a7d4c35896b4cef11138dc33d6a258811} 
+\#define {\bfseries CHARGE\+\_\+\+PIN}~32
+\begin{DoxyCompactList}\small\item\em Battery charge status pin. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Constants}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_a29005bbcff39228915aab2ddbbbb2ae5}\label{main_8cpp_a29005bbcff39228915aab2ddbbbb2ae5} 
+\#define {\bfseries TREMOR\+\_\+\+THRESHOLD}~0.\+15
+\begin{DoxyCompactList}\small\item\em G-\/force deviation threshold for detection. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a7376db3ee7ec6855a1bda3ac5a09b496}\label{main_8cpp_a7376db3ee7ec6855a1bda3ac5a09b496} 
+\#define {\bfseries CONFIRM\+\_\+\+TIMEOUT}~5000
+\begin{DoxyCompactList}\small\item\em Time (ms) to wait for user confirmation. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_ad0c329adebc27917fc0a4f51079acf6a}\label{main_8cpp_ad0c329adebc27917fc0a4f51079acf6a} 
+\#define {\bfseries SAMPLES}~128
+\begin{DoxyCompactList}\small\item\em FFT samples (must be power of 2) \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a0e9e19885becad75b533b44b3e506ea1}\label{main_8cpp_a0e9e19885becad75b533b44b3e506ea1} 
+\#define {\bfseries SAMPLING\+\_\+\+FREQ}~100
+\begin{DoxyCompactList}\small\item\em FFT sampling frequency in Hz. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_a823993b1d47cd88ec002226cbb45ff29}\label{main_8cpp_a823993b1d47cd88ec002226cbb45ff29} 
+void {\bfseries setup\+ADC} ()
+\begin{DoxyCompactList}\small\item\em Initializes the ADC and characterizes it using e\+Fuse Vref. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_a519f9238d1e021807b4805772bb9c083}{show\+Tremor\+Prompt}} ()
+\begin{DoxyCompactList}\small\item\em Blocks execution to wait for user Tap/\+Hold response via Serial. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_aeaa03860bf267b86335b7f12cc5af519}{detect\+Tremor}} ()
+\begin{DoxyCompactList}\small\item\em Simple streak-\/based tremor detection. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_ac10b09221f18a0027ca8c134b8de7797}{detect\+Tremor\+FFT}} ()
+\begin{DoxyCompactList}\small\item\em Frequency-\/domain tremor detection using FFT. \end{DoxyCompactList}\item 
+String \mbox{\hyperlink{main_8cpp_a99eab17d29d6c550f04ab7cfa5d7d862}{get\+Voltage}} ()
+\begin{DoxyCompactList}\small\item\em Reads battery voltage and returns formatted String. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_a2770be1b26bd342f2ff0fb1166c133d2}{log\+Battery}} (float voltage)
+\begin{DoxyCompactList}\small\item\em Saves battery voltage to ESP32 NVS. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a8dc24dd110510ecd7bb893aa216b841f}\label{main_8cpp_a8dc24dd110510ecd7bb893aa216b841f} 
+void {\bfseries reset\+Battery\+Logs} ()
+\begin{DoxyCompactList}\small\item\em Erases all battery logs stored in NVS. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_a64480ccf8093c15e340f44ab9c6e14f6}{go\+To\+Light\+Sleep}} (uint32\+\_\+t duration\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em Puts the ESP32 into light sleep mode. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a7dfd9b79bc5a37d7df40207afbc5431f}\label{main_8cpp_a7dfd9b79bc5a37d7df40207afbc5431f} 
+void {\bfseries setup} (void)
+\begin{DoxyCompactList}\small\item\em Main setup function for NO\+\_\+\+LCD mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{main_8cpp_afe461d27b9c48d5921c00d521181f12f}{loop}} ()
+\begin{DoxyCompactList}\small\item\em Main loop for NO\+\_\+\+LCD mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_a57f2c8816172cdced570b65197701a22}\label{main_8cpp_a57f2c8816172cdced570b65197701a22} 
+double {\bfseries v\+Real} \mbox{[}\mbox{\hyperlink{main_8cpp_ad0c329adebc27917fc0a4f51079acf6a}{SAMPLES}}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Real components array for FFT. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_ac034086d3825bcc85e52bb87eafaffa3}\label{main_8cpp_ac034086d3825bcc85e52bb87eafaffa3} 
+double {\bfseries v\+Imag} \mbox{[}\mbox{\hyperlink{main_8cpp_ad0c329adebc27917fc0a4f51079acf6a}{SAMPLES}}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Imaginary components array for FFT. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a343a11c8b0bcfdaf488082ce172eb119}\label{main_8cpp_a343a11c8b0bcfdaf488082ce172eb119} 
+unsigned long {\bfseries microseconds}
+\item 
+\Hypertarget{main_8cpp_a4c8c574ade89ba1bcecadc2544d2b2bf}\label{main_8cpp_a4c8c574ade89ba1bcecadc2544d2b2bf} 
+Arduino\+FFT$<$ double $>$ {\bfseries FFT} = Arduino\+FFT$<$double$>$(\mbox{\hyperlink{main_8cpp_a57f2c8816172cdced570b65197701a22}{v\+Real}}, \mbox{\hyperlink{main_8cpp_ac034086d3825bcc85e52bb87eafaffa3}{v\+Imag}}, \mbox{\hyperlink{main_8cpp_ad0c329adebc27917fc0a4f51079acf6a}{SAMPLES}}, \mbox{\hyperlink{main_8cpp_a0e9e19885becad75b533b44b3e506ea1}{SAMPLING\+\_\+\+FREQ}})
+\begin{DoxyCompactList}\small\item\em FFT Object instance. \end{DoxyCompactList}\item 
+\Hypertarget{main_8cpp_a587850654d4f10ab663d56eacd049825}\label{main_8cpp_a587850654d4f10ab663d56eacd049825} 
+char {\bfseries buff} \mbox{[}256\mbox{]}
+\item 
+\Hypertarget{main_8cpp_a7c16101fe1dd3ebcf2251a85854deac0}\label{main_8cpp_a7c16101fe1dd3ebcf2251a85854deac0} 
+bool {\bfseries rtc\+Irq} = false
+\item 
+\Hypertarget{main_8cpp_aa87a85dc3f3ab85f078e036a4c9e8a66}\label{main_8cpp_aa87a85dc3f3ab85f078e036a4c9e8a66} 
+bool {\bfseries initial} = 1
+\item 
+\Hypertarget{main_8cpp_ad25f6a0b69db3c8d76221aa5ca6ec8db}\label{main_8cpp_ad25f6a0b69db3c8d76221aa5ca6ec8db} 
+bool {\bfseries ota\+Start} = false
+\item 
+\Hypertarget{main_8cpp_acd30157a45f3e5b656face2973a717c5}\label{main_8cpp_acd30157a45f3e5b656face2973a717c5} 
+uint8\+\_\+t {\bfseries func\+\_\+select} = 0
+\item 
+\Hypertarget{main_8cpp_a848c83a04b577cd5f31170acfafa1dd2}\label{main_8cpp_a848c83a04b577cd5f31170acfafa1dd2} 
+uint8\+\_\+t {\bfseries omm} = 99
+\item 
+\Hypertarget{main_8cpp_a1a01cff33085b98c5f031e1dfbc9a71c}\label{main_8cpp_a1a01cff33085b98c5f031e1dfbc9a71c} 
+uint8\+\_\+t {\bfseries xcolon} = 0
+\item 
+\Hypertarget{main_8cpp_aa8dffc0bdc83174db2bb44be494f8429}\label{main_8cpp_aa8dffc0bdc83174db2bb44be494f8429} 
+uint32\+\_\+t {\bfseries target\+Time} = 0
+\item 
+\Hypertarget{main_8cpp_ad5baa548a87866809fa0a01449749380}\label{main_8cpp_ad5baa548a87866809fa0a01449749380} 
+int {\bfseries vref} = 1100
+\item 
+\Hypertarget{main_8cpp_a132ba96da5ba28448b61e42c019312a9}\label{main_8cpp_a132ba96da5ba28448b61e42c019312a9} 
+bool {\bfseries pressed} = false
+\item 
+\Hypertarget{main_8cpp_a1949889cbe2487da00468c54bf01ebb0}\label{main_8cpp_a1949889cbe2487da00468c54bf01ebb0} 
+uint32\+\_\+t {\bfseries pressed\+Time} = 0
+\item 
+\Hypertarget{main_8cpp_aa75e16e7a591a3beba21cede418058d7}\label{main_8cpp_aa75e16e7a591a3beba21cede418058d7} 
+bool {\bfseries charge\+\_\+indication} = false
+\item 
+\Hypertarget{main_8cpp_addd491c9e2669ddec428b9907702cdd7}\label{main_8cpp_addd491c9e2669ddec428b9907702cdd7} 
+uint8\+\_\+t {\bfseries hh}
+\item 
+\Hypertarget{main_8cpp_a7c530c2eb0646246de60b5d077492d94}\label{main_8cpp_a7c530c2eb0646246de60b5d077492d94} 
+uint8\+\_\+t {\bfseries mm}
+\item 
+\Hypertarget{main_8cpp_a91bb8482cb4115e0d789cdbb7f5a1d4e}\label{main_8cpp_a91bb8482cb4115e0d789cdbb7f5a1d4e} 
+uint8\+\_\+t {\bfseries ss}
+\item 
+\Hypertarget{main_8cpp_aa0e405f387a31865b6868263be51e135}\label{main_8cpp_aa0e405f387a31865b6868263be51e135} 
+bool {\bfseries tremor\+Detected} = false
+\item 
+\Hypertarget{main_8cpp_a4b92ba0ba5f7b928403f4a0a428e6c9e}\label{main_8cpp_a4b92ba0ba5f7b928403f4a0a428e6c9e} 
+uint32\+\_\+t {\bfseries tremor\+Time} = 0
+\item 
+\Hypertarget{main_8cpp_af51d485c1334743c581d2e89dde73545}\label{main_8cpp_af51d485c1334743c581d2e89dde73545} 
+bool {\bfseries force\+Full\+Redraw} = false
+\item 
+\Hypertarget{main_8cpp_ac58b670bb33445b0db4c6916664259d2}\label{main_8cpp_ac58b670bb33445b0db4c6916664259d2} 
+uint16\+\_\+t {\bfseries tremor\+Streak} = 0
+\item 
+\Hypertarget{main_8cpp_ae042c483e46d1852df28e1097206c73b}\label{main_8cpp_ae042c483e46d1852df28e1097206c73b} 
+const uint16\+\_\+t {\bfseries STREAK\+\_\+\+REQUIRED} = 10
+\begin{DoxyCompactList}\small\item\em Consecutive samples required to trigger alert. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Global Objects}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8cpp_ac5d2dc3534f30f704fd7529ad0f89ff1}\label{main_8cpp_ac5d2dc3534f30f704fd7529ad0f89ff1} 
+TFT\+\_\+e\+SPI {\bfseries tft} = TFT\+\_\+e\+SPI()
+\item 
+\Hypertarget{main_8cpp_a4b79940130d914a6d620f674918e122e}\label{main_8cpp_a4b79940130d914a6d620f674918e122e} 
+PCF8563\+\_\+\+Class {\bfseries rtc}
+\item 
+\Hypertarget{main_8cpp_a8afdaf6df934dd5aa47343293903c670}\label{main_8cpp_a8afdaf6df934dd5aa47343293903c670} 
+Wi\+Fi\+Manager {\bfseries wifi\+Manager}
+\item 
+\Hypertarget{main_8cpp_af72bf3dde61abeb8324dd4d6c1cb9d29}\label{main_8cpp_af72bf3dde61abeb8324dd4d6c1cb9d29} 
+\mbox{\hyperlink{classMPU9250}{MPU9250}} {\bfseries IMU}
+\item 
+\Hypertarget{main_8cpp_a77f70a9d88156f5f7dbdd99bfaaee64e}\label{main_8cpp_a77f70a9d88156f5f7dbdd99bfaaee64e} 
+Preferences {\bfseries prefs}
+\end{DoxyCompactItemize}
+\end{Indent}
+
+
+\doxysubsection{Detailed Description}
+Tremor Monitor Application for T-\/\+Wristband (ESP32) 
+
+This application uses an \doxylink{classMPU9250}{MPU9250} accelerometer to detect Parkinson\textquotesingle{}s tremors using both streak-\/based deviation and FFT analysis. It includes battery logging to NVS and power management features. 
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_aeaa03860bf267b86335b7f12cc5af519}\label{main_8cpp_aeaa03860bf267b86335b7f12cc5af519} 
+\index{main.cpp@{main.cpp}!detectTremor@{detectTremor}}
+\index{detectTremor@{detectTremor}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{detectTremor()}{detectTremor()}}
+{\footnotesize\ttfamily void detect\+Tremor (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Simple streak-\/based tremor detection. 
+
+Checks deviation from 1G. If streak exceeds STREAK\+\_\+\+REQUIRED, triggers prompt. \Hypertarget{main_8cpp_ac10b09221f18a0027ca8c134b8de7797}\label{main_8cpp_ac10b09221f18a0027ca8c134b8de7797} 
+\index{main.cpp@{main.cpp}!detectTremorFFT@{detectTremorFFT}}
+\index{detectTremorFFT@{detectTremorFFT}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{detectTremorFFT()}{detectTremorFFT()}}
+{\footnotesize\ttfamily void detect\+Tremor\+FFT (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Frequency-\/domain tremor detection using FFT. 
+
+Performs windowing and magnitude calculation. Filters for typical Parkinson\textquotesingle{}s frequencies (3.\+5\+Hz -\/ 7.\+5\+Hz). \Hypertarget{main_8cpp_a99eab17d29d6c550f04ab7cfa5d7d862}\label{main_8cpp_a99eab17d29d6c550f04ab7cfa5d7d862} 
+\index{main.cpp@{main.cpp}!getVoltage@{getVoltage}}
+\index{getVoltage@{getVoltage}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{getVoltage()}{getVoltage()}}
+{\footnotesize\ttfamily String get\+Voltage (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Reads battery voltage and returns formatted String. 
+
+\begin{DoxyReturn}{Returns}
+String battery voltage (e.\+g., "{}3.\+95\+V"{}) 
+\end{DoxyReturn}
+\Hypertarget{main_8cpp_a64480ccf8093c15e340f44ab9c6e14f6}\label{main_8cpp_a64480ccf8093c15e340f44ab9c6e14f6} 
+\index{main.cpp@{main.cpp}!goToLightSleep@{goToLightSleep}}
+\index{goToLightSleep@{goToLightSleep}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{goToLightSleep()}{goToLightSleep()}}
+{\footnotesize\ttfamily void go\+To\+Light\+Sleep (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{duration\+\_\+ms }\end{DoxyParamCaption})}
+
+
+
+Puts the ESP32 into light sleep mode. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em duration\+\_\+ms} & Sleep duration in milliseconds. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8cpp_a2770be1b26bd342f2ff0fb1166c133d2}\label{main_8cpp_a2770be1b26bd342f2ff0fb1166c133d2} 
+\index{main.cpp@{main.cpp}!logBattery@{logBattery}}
+\index{logBattery@{logBattery}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{logBattery()}{logBattery()}}
+{\footnotesize\ttfamily void log\+Battery (\begin{DoxyParamCaption}\item[{float}]{voltage }\end{DoxyParamCaption})}
+
+
+
+Saves battery voltage to ESP32 NVS. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em voltage} & Float value of the voltage. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8cpp_afe461d27b9c48d5921c00d521181f12f}\label{main_8cpp_afe461d27b9c48d5921c00d521181f12f} 
+\index{main.cpp@{main.cpp}!loop@{loop}}
+\index{loop@{loop}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{loop()}{loop()}}
+{\footnotesize\ttfamily void loop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Main loop for NO\+\_\+\+LCD mode. 
+
+Runs FFT detection, logs battery every 60s, and enters light sleep. \Hypertarget{main_8cpp_a519f9238d1e021807b4805772bb9c083}\label{main_8cpp_a519f9238d1e021807b4805772bb9c083} 
+\index{main.cpp@{main.cpp}!showTremorPrompt@{showTremorPrompt}}
+\index{showTremorPrompt@{showTremorPrompt}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{showTremorPrompt()}{showTremorPrompt()}}
+{\footnotesize\ttfamily void show\+Tremor\+Prompt (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Blocks execution to wait for user Tap/\+Hold response via Serial. 
+
+Signals via LED\+\_\+\+PIN. High/\+Low logic determines if event is logged or dismissed. 
